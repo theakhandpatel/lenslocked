@@ -18,8 +18,8 @@ import (
 )
 
 type config struct {
-	PSQL models.PostgresConfig
-	SMTP models.SMTPConfig
+	SQLite models.SQLiteConfig
+	SMTP   models.SMTPConfig
 	CSRF struct {
 		Key    string
 		Secure bool
@@ -39,17 +39,8 @@ func loadEnvConfig() (config, error) {
 
 	//Get the render URL
 
-	// Create the PostgresConfig struct.
-
-	cfg.PSQL = models.PostgresConfig{
-		Host:     os.Getenv("DB_HOST"),
-		Port:     os.Getenv("DB_PORT"),
-		User:     os.Getenv("DB_USER"),
-		Password: os.Getenv("DB_PASSWORD"),
-		Database: os.Getenv("DB_DATABASE"),
-		SSLMode:  os.Getenv("DB_SSLMODE"),
-	}
-	// cfg.PSQL = dbConfig
+	// Create the SQLiteConfig struct.
+	cfg.SQLite.Path = os.Getenv("SQLITE_PATH")
 	cfg.SMTP.Host = os.Getenv("SMTP_HOST")
 	portStr := os.Getenv("SMTP_PORT")
 	cfg.SMTP.Port, err = strconv.Atoi(portStr)
@@ -75,7 +66,7 @@ func main() {
 	}
 
 	//Setup DATABASE
-	db, err := models.Open(cfg.PSQL)
+	db, err := models.Open(cfg.SQLite)
 	if err != nil {
 		panic(err)
 	}
