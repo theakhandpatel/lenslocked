@@ -1,10 +1,10 @@
 -- +goose Up
 -- +goose StatementBegin
 CREATE TABLE password_resets(
-  id SERIAL PRIMARY KEY,
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INT UNIQUE REFERENCES users (id) ON DELETE CASCADE,
   token_hash TEXT UNIQUE NOT NULL,
-  expires_at TIMESTAMPTZ NOT NULL
+  expires_at DATETIME NOT NULL
 );
 -- +goose StatementEnd
 

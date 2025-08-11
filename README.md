@@ -32,7 +32,7 @@ LensLocked is a web application that allows users to create and manage their own
 - Go (Golang)
 - Chi Router
 - Gorilla CSRF
-- PostgreSQL
+- SQLite
 - HTML Templates
 - SMTP for Email Notifications
 - Godotenv for Configuration
@@ -41,7 +41,7 @@ LensLocked is a web application that allows users to create and manage their own
 ## Setup and Installation
 
 1. Clone the repository: `git clone https://github.com/theakhandpatel/lenslocked.git`
-2. Install Go and PostgreSQL.
+2. Install Go and SQLite.
 3. Set up your environment variables using the `.env` file (copy `.env.example`).
 4. Run migrations: `go run main.go migrate`
 5. Install dependencies: `go mod download`
@@ -78,7 +78,7 @@ The application provides a password reset mechanism. In case a user forgets thei
 
 ## Database
 
-The application uses PostgreSQL as the database. Database settings can be configured in the `.env` file.
+The application uses SQLite as the database. The database path can be configured in the `.env` file.
 
 ## Contributing
 
